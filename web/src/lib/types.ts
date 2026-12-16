@@ -1067,10 +1067,8 @@ export interface LLMPreset {
   // 等价于 norma 拼端点路径的那一段：openai → +/chat/completions，
   // openai-responses → +/responses，anthropic → +/v1/messages。
   base_url: string;
-  // 预填的 token。空 = 必须粘贴真实 Key；非空 = 本机网关的占位值（不校验内容）。
-  api_key: string;
   model_placeholder: string;
-  // 模型名格式说明（如 magpie 的 provider/model），是预置里最容易填错的一项。
+  // 模型名格式说明，是预置里最容易填错的一项。
   model_hint: string;
   notes: string;
   doc_url?: string;

@@ -350,7 +350,7 @@ function ProfileSheet({
   }, [open]);
 
   // applyPreset 把预置灌进表单。只覆盖"端点身份"这几项：名称/模型留空才填，
-  // Key 只有预置带了占位值时才填——否则会把用户已粘贴的真 Key 冲掉。
+  // 不触碰 Key，避免把用户已粘贴的真 Key 冲掉。
   const applyPreset = (id: string) => {
     const p = presets.find((x) => x.id === id);
     if (!p) return;
@@ -358,7 +358,6 @@ function ProfileSheet({
     setFormat(p.format);
     setBaseUrl(p.base_url);
     if (!name.trim()) setName(p.label);
-    if (p.api_key) setApiKey(p.api_key);
     if (!model.trim()) setModel(p.model_placeholder);
   };
 
@@ -508,8 +507,8 @@ function ProfileSheet({
         </SheetHeader>
 
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4">
-          {/* 预置模板：只填表单、不落库。新建时给一条「装上就能用」的起点（本机
-              magpie 网关置顶），编辑已有配置时不出现——那会把用户手填的值覆盖掉。 */}
+          {/* 预置模板：只填表单、不落库。新建时给一条起点，编辑已有配置时不出现——
+              那会把用户手填的值覆盖掉。 */}
           {isNew && presets.length > 0 && (
             <div className="grid gap-2 rounded-lg border bg-muted/30 p-3">
               <div className="flex items-center justify-between gap-3">
